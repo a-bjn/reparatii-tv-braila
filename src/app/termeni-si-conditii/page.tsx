@@ -102,7 +102,7 @@ export default function TermeniPage() {
         adresa Autorității Naționale pentru Protecția Consumatorilor (
         <a href="https://anpc.ro" target="_blank" rel="noopener noreferrer">anpc.ro</a>) sau pot apela la procedura
         de Soluționare Alternativă a Litigiilor (
-        <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener noreferrer">SAL</a>). În lipsa unei
+        <a href="https://www.anpc.ro/sal" target="_blank" rel="noopener noreferrer">SAL</a>). În lipsa unei
         soluții, litigiile vor fi soluționate de instanțele competente din România.
       </p>
 

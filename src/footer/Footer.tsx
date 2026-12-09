@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/ui/Reveal";
 import CookieSettingsButton from "@/components/cookies/CookieSettingsButton";
@@ -57,29 +58,34 @@ export default function Footer() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
+            {/* Pictogramele oficiale ANPC (anpc.ro/sal), afișate la 250x50 px conform Ord. ANPC 449/2022 */}
             <a
-              href="https://anpc.ro/ce-este-sal/"
+              href="https://www.anpc.ro/sal"
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="group flex h-[50px] w-[250px] items-center gap-3 rounded-md border border-line bg-white/5 px-3 transition-colors hover:border-accent"
+              className="block transition-opacity hover:opacity-85"
             >
-              <span className="font-display text-xl font-bold tracking-tight text-accent">ANPC</span>
-              <span className="text-[10px] leading-tight text-muted group-hover:text-current">
-                Soluționarea Alternativă
-                <br />a Litigiilor (SAL)
-              </span>
+              <Image
+                src="/anpc/anpc-sal.png"
+                alt="ANPC - Soluționarea Alternativă a Litigiilor"
+                width={250}
+                height={50}
+                className="h-[50px] w-[250px] object-contain"
+              />
             </a>
             <a
               href="https://ec.europa.eu/consumers/odr"
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="group flex h-[50px] w-[250px] items-center gap-3 rounded-md border border-line bg-white/5 px-3 transition-colors hover:border-accent"
+              className="block transition-opacity hover:opacity-85"
             >
-              <span className="font-display text-xl font-bold tracking-tight text-accent">SOL</span>
-              <span className="text-[10px] leading-tight text-muted group-hover:text-current">
-                Soluționarea Online
-                <br />a Litigiilor
-              </span>
+              <Image
+                src="/anpc/anpc-sol.png"
+                alt="Soluționarea Online a Litigiilor"
+                width={250}
+                height={50}
+                className="h-[50px] w-[250px] object-contain"
+              />
             </a>
           </div>
         </div>
