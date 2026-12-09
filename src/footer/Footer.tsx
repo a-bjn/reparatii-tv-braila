@@ -39,9 +39,37 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="mt-14 text-xs text-muted">
-          &copy; {new Date().getFullYear()} Reparații TV Brăila. Toate drepturile rezervate.
-        </p>
+        <div className="mt-14 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <p className="text-xs text-muted">
+            &copy; {new Date().getFullYear()} Reparații TV Brăila. Toate drepturile rezervate.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="https://anpc.ro/ce-este-sal/"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="group flex h-[50px] w-[250px] items-center gap-3 rounded-md border border-line bg-white/5 px-3 transition-colors hover:border-accent"
+            >
+              <span className="font-display text-xl font-bold tracking-tight text-accent">ANPC</span>
+              <span className="text-[10px] leading-tight text-muted group-hover:text-current">
+                Soluționarea Alternativă
+                <br />a Litigiilor (SAL)
+              </span>
+            </a>
+            <a
+              href="https://ec.europa.eu/consumers/odr"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="group flex h-[50px] w-[250px] items-center gap-3 rounded-md border border-line bg-white/5 px-3 transition-colors hover:border-accent"
+            >
+              <span className="font-display text-xl font-bold tracking-tight text-accent">SOL</span>
+              <span className="text-[10px] leading-tight text-muted group-hover:text-current">
+                Soluționarea Online
+                <br />a Litigiilor
+              </span>
+            </a>
+          </div>
+        </div>
       </div>
     </footer>
   );
