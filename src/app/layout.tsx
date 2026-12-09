@@ -4,6 +4,7 @@ import "./globals.css";
 import Footer from "../footer/Footer";
 import Header from "../header/Header";
 import ScrollProgress from "@/components/ui/ScrollProgress";
+import CookieBanner from "@/components/cookies/CookieBanner";
 
 // latin-ext is required for Romanian diacritics (ș, ț, ă, â, î)
 const display = Space_Grotesk({
@@ -283,6 +284,7 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        <CookieBanner />
       </body>
     </html>
   );

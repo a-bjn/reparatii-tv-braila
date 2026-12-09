@@ -1,8 +1,11 @@
 "use client";
 
-import { useRef, type MouseEvent } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
+import Link from "next/link";
 import { Phone } from "lucide-react";
 import { gsap, ScrollTrigger, useGSAP, scrollToId, MOTION_OK } from "@/lib/gsap";
+
+const SCROLL_TARGET_KEY = "rtvb-scroll-to";
 
 const links = [
   { id: "servicii", label: "Servicii" },
@@ -91,10 +94,40 @@ export default function Header() {
     { scope: root },
   );
 
+  const onHome = () => window.location.pathname === "/";
+
+  // From subpages (e.g. legal pages) do a full page load: the home page's GSAP
+  // setup is not safe to run after a client-side route change.
+  const leaveTo = (href: string, e: MouseEvent) => {
+    e.preventDefault();
+    window.location.assign(href);
+  };
+
   const go = (id: string) => (e: MouseEvent) => {
+    if (!onHome()) {
+      // Load "/" at the top and scroll afterwards: loading "/#id" directly makes the
+      // home page's ScrollTriggers (once: true) initialise already scrolled and crash.
+      try {
+        sessionStorage.setItem(SCROLL_TARGET_KEY, id);
+      } catch {}
+      return leaveTo("/", e);
+    }
     e.preventDefault();
     scrollToId(id);
   };
+
+  // Coming from a subpage: scroll to the requested section once the page has laid out.
+  useEffect(() => {
+    if (!onHome()) return;
+    let id: string | null = null;
+    try {
+      id = sessionStorage.getItem(SCROLL_TARGET_KEY);
+      sessionStorage.removeItem(SCROLL_TARGET_KEY);
+    } catch {}
+    if (!id) return;
+    const t = window.setTimeout(() => scrollToId(id), 400);
+    return () => window.clearTimeout(t);
+  }, []);
 
   return (
     <header
@@ -102,9 +135,10 @@ export default function Header() {
       className="fixed inset-x-0 top-0 z-50 border-b border-transparent backdrop-blur-md"
     >
       <div data-bar className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-5 md:px-8">
-        <a
-          href="#top"
+        <Link
+          href="/"
           onClick={(e) => {
+            if (!onHome()) return leaveTo("/", e);
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
@@ -120,19 +154,19 @@ export default function Header() {
               30 de ani de experiență
             </span>
           </span>
-        </a>
+        </Link>
 
         <nav data-nav className="hidden items-center gap-9 md:flex">
           {links.map((l) => (
-            <a
+            <Link
               key={l.id}
-              href={`#${l.id}`}
+              href={`/#${l.id}`}
               onClick={go(l.id)}
               className="group relative text-sm font-medium text-muted transition-colors hover:text-fg"
             >
               {l.label}
               <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100" />
-            </a>
+            </Link>
           ))}
         </nav>
 

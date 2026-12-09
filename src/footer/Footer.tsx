@@ -1,4 +1,7 @@
+import Link from "next/link";
 import Reveal from "@/components/ui/Reveal";
+import CookieSettingsButton from "@/components/cookies/CookieSettingsButton";
+import { LEGAL_LINKS } from "@/lib/legal";
 
 export default function Footer() {
   return (
@@ -40,9 +43,19 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <p className="text-xs text-muted">
-            &copy; {new Date().getFullYear()} Reparații TV Brăila. Toate drepturile rezervate.
-          </p>
+          <div className="flex flex-col gap-3">
+            <nav aria-label="Documente legale" className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
+              {LEGAL_LINKS.map((l) => (
+                <Link key={l.href} href={l.href} className="text-muted transition-colors hover:text-accent">
+                  {l.label}
+                </Link>
+              ))}
+              <CookieSettingsButton className="text-muted transition-colors hover:text-accent" />
+            </nav>
+            <p className="text-xs text-muted">
+              &copy; {new Date().getFullYear()} Reparații TV Brăila. Toate drepturile rezervate.
+            </p>
+          </div>
           <div className="flex flex-wrap gap-3">
             <a
               href="https://anpc.ro/ce-este-sal/"
